@@ -72,3 +72,4 @@ pdflatex entrega-sga.tex
 Se utilizó ChatGPT como apoyo en la búsqueda de
 referencias, organización del contenido, elaboración
 del borrador y preparación del código LaTeX.
+
