@@ -1,0 +1,178 @@
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\usepackage[backend=biber,style=ieee]{biblatex}
+
+\addbibresource{referencias.bib}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\begin{document}
+
+% CARÁTULA
+\begin{titlepage}
+    \centering
+
+    {\Large\textbf{UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO}\par}
+
+    \vspace{0.5cm}
+
+    {\large Facultad de Ciencias de la Computación
+    y Diseño Digital\par}
+
+    \vspace{0.5cm}
+
+    {\large Carrera de Ingeniería en Software\par}
+
+    \vfill
+
+    \textbf{Aplicaciones Distribuidas}
+
+    \vspace{0.5cm}
+
+    \textbf{FORM-IC-01}
+
+    \vspace{0.5cm}
+
+    {\Large\textbf{Arquitectura de microservicios
+    en VALORANT}\par}
+
+    \vfill
+
+    \textbf{Estudiante:}\\
+    Leonel Leonidas Zambrano Triviño
+
+    \vspace{0.5cm}
+
+    \textbf{Docente:}\\
+    Dr. Gleiston Cicerón Guerrero Ulloa
+
+    \vfill
+
+    Quevedo -- Ecuador\\
+    Noviembre de 2026
+
+\end{titlepage}
+
+% ANÁLISIS
+\section*{Análisis del caso}
+
+\textbf{Descripción del caso.}
+Riot Games utiliza una arquitectura de microservicios
+en la plataforma de VALORANT. En 2020, la empresa
+documentó más de 30 microservicios encargados de
+funciones como la formación de grupos, el emparejamiento
+de jugadores y la tienda. Para comprobar la capacidad
+de su infraestructura, realizó pruebas con dos millones
+de jugadores simultáneos simulados \cite{gunning2020}.
+
+\textbf{Elección de la arquitectura.}
+A diferencia de la arquitectura monolítica utilizada
+originalmente en League of Legends, Riot Games decidió
+diseñar VALORANT con microservicios desde el inicio.
+Esto permite aumentar los recursos de los servicios
+que reciben más solicitudes sin tener que ampliar
+toda la plataforma.
+
+\textbf{Beneficios obtenidos.}
+Riot consiguió ejecutar una prueba de carga durante
+tres horas con dos millones de jugadores simulados.
+La separación de servicios permite ajustar sus
+recursos de manera independiente. La investigación
+de Hassan et al. \cite{hassan2022} explica la
+importancia de evaluar la granularidad de los
+microservicios según las necesidades de escalabilidad.
+
+\textbf{Desafíos y soluciones.}
+La separación de servicios introduce dificultades
+en la comunicación y en la consistencia de los datos
+\cite{soylemez2022}. Riot empleó mecanismos como
+la distribución de datos, el almacenamiento en caché
+y la monitorización para detectar problemas de
+rendimiento durante las pruebas \cite{gunning2020}.
+
+\textbf{Aplicación al PFC.}
+En el sistema de gestión de documentación para la
+titulación de la UTEQ, separaría el envío de
+notificaciones del proceso de aprobación de documentos.
+Por ejemplo, si falla el envío de un correo, la
+aprobación del anteproyecto debería conservarse y
+la notificación podría reintentarse posteriormente.
+No implementaría tantos microservicios como Riot,
+porque la demanda de nuestro sistema es menor y
+aumentaría innecesariamente su mantenimiento.
+
+\textbf{Experiencia personal.}
+Como jugador de VALORANT, he utilizado la formación
+de grupos y las partidas competitivas. Estas funciones
+me permiten reconocer la separación de responsabilidades
+descrita por Riot: la gestión del grupo, la comprobación
+de rangos y la búsqueda de partidas son funciones
+atendidas por distintos servicios.
+
+% EVIDENCIAS
+\clearpage
+\section*{Evidencias de autoría}
+
+\begin{center}
+
+\includegraphics[width=0.95\textwidth,
+height=9cm,keepaspectratio]
+{capturas/riot-arquitectura.png}
+
+\textbf{Figura 1.} Elección de la arquitectura.
+
+\vspace{0.5cm}
+
+\includegraphics[width=0.95\textwidth,
+height=9cm,keepaspectratio]
+{capturas/riot-microservicios.png}
+
+\textbf{Figura 2.} Microservicios y escalabilidad.
+
+\end{center}
+
+\clearpage
+
+\section*{Evidencias de autoría (continuación)}
+
+\begin{center}
+
+\includegraphics[width=0.95\textwidth,
+height=9cm,keepaspectratio]
+{capturas/riot-rendimiento.png}
+
+\textbf{Figura 3.} Pruebas de rendimiento.
+
+\vspace{0.5cm}
+
+\includegraphics[width=0.95\textwidth,
+height=9cm,keepaspectratio]
+{capturas/riot-desafios.png}
+
+\textbf{Figura 4.} Desafíos de escalabilidad.
+
+\end{center}
+
+\section*{Declaración de uso de inteligencia artificial}
+
+Se utilizó ChatGPT como herramienta de apoyo para
+localizar y comprobar referencias académicas,
+organizar el contenido, elaborar un borrador del
+análisis y preparar el documento en LaTeX.
+Las capturas anotadas fueron realizadas personalmente
+por el estudiante.
+
+% REFERENCIAS
+\clearpage
+\printbibliography[title={Referencias}]
+
+\end{document}
